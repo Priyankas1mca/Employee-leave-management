@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Apply Leave — LeaveMgmt{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card card-lg p-4">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+          <div>
+            <h5 class="mb-0">{{ user.get_full_name|default:user.username }}</h5>
+            <div class="text-muted small">{{ user.email }}</div>
+          </div>
+        </div>
+
+        <h4 class="mb-3">Apply for Leave</h4>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label {% if field.field.required %}form-required{% endif %}">{{ field.label }}</label>
+              {{ field }}
+              {% for err in field.errors %}
+                <div class="text-danger small">{{ err }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary">Submit</button>
+            <a class="btn btn-outline-secondary" href="{% url 'leave_app:my_leaves' %}">My Leaves</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-lg p-3">
+      <div class="card-body">
+        <h6>Tips</h6>
+        <ul class="small text-muted">
+          <li>Choose correct start and end dates.</li>
+          <li>Provide a short reason so the admin can approve faster.</li>
+          <li>You will receive status updates once admin acts on request.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

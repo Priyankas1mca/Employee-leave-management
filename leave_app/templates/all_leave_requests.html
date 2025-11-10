@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}All Leave Requests — LeaveMgmt{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>All Leave Requests</h3>
+</div>
+
+<div class="card card-lg">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Employee</th>
+            <th>Type</th>
+            <th>Start → End</th>
+            <th>Reason</th>
+            <th>Applied</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for leave in leaves %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ leave.employee.user.get_full_name|default:leave.employee.user.username }}</div>
+                <div class="text-muted small">{{ leave.employee.user.username }} • {{ leave.employee.department }}</div>
+              </td>
+              <td>{{ leave.leave_type }}</td>
+              <td>{{ leave.start_date }} → {{ leave.end_date }}</td>
+              <td style="max-width:260px;"><small class="text-muted">{{ leave.reason|truncatechars:80 }}</small></td>
+              <td>{{ leave.applied_on|date:"M d, Y" }}</td>
+              <td>
+                {% if leave.status == "Approved" %}
+                  <span class="badge bg-success">Approved</span>
+                {% elif leave.status == "Rejected" %}
+                  <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <form method="post" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="leave_id" value="{{ leave.id }}">
+                  <button name="action" value="approve" class="btn btn-sm btn-success">Approve</button>
+                </form>
+                <form method="post" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="leave_id" value="{{ leave.id }}">
+                  <button name="action" value="reject" class="btn btn-sm btn-danger">Reject</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center py-4 text-muted">No requests yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

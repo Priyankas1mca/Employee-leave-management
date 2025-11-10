@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Login — LeaveMgmt{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card card-lg p-3">
+      <div class="card-body">
+        <h3 class="mb-3">Welcome back</h3>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input name="username" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" required>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-primary">Login</button>
+            <a href="{% url 'leave_app:register' %}" class="small">Create account</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

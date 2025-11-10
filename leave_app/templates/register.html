@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Register — LeaveMgmt{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card card-lg p-4 shadow-lg border-0 rounded-4">
+      <div class="card-body">
+        <h3 class="mb-3 text-center text-primary fw-bold">Create Your Account</h3>
+        <p class="text-muted text-center mb-4">
+          Sign up to apply for leaves and track your status.
+        </p>
+
+        <form method="post" autocomplete="off" novalidate>
+          {% csrf_token %}
+
+          <!-- Hidden dummy fields to stop browser autofill -->
+          <input type="text" name="fakeusernameremembered" style="display:none">
+          <input type="password" name="fakepasswordremembered" style="display:none">
+
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label {% if field.field.required %}form-required{% endif %}">
+                {{ field.label }}
+              </label>
+              {{ field }}
+
+              {% if field.help_text %}
+                <div class="form-text small text-muted">{{ field.help_text }}</div>
+              {% endif %}
+
+              {% for err in field.errors %}
+                <div class="text-danger small">{{ err }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <button type="submit" class="btn btn-primary px-4 py-2 rounded-3 shadow-sm">
+              Register
+            </button>
+            <a href="{% url 'leave_app:login' %}" class="text-decoration-none fw-semibold">
+              Already have an account?
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+  }
+  input, select, textarea {
+    border-radius: 10px !important;
+    border: 1px solid #d0d7de;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.25);
+  }
+  label.form-label {
+    font-weight: 600;
+  }
+</style>
+{% endblock %}
